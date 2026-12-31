@@ -12,11 +12,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Extract TimeGuard project
-        run: |
-          unzip -o TimeGuard-Android-Kotlin.zip
-          sed -i 's/import androidx.compose.runtime.Composable/import androidx.compose.runtime.Composable\nimport androidx.compose.ui.graphics.Color/' TimeGuard/app/src/main/java/com/timeguard/app/ui/theme/Theme.kt
-
+      - name: Extract and patch TimeGuard project
+        run: unzip -o TimeGuard-Android-Kotlin.zip && sed -i 's/import androidx.compose.runtime.Composable/import androidx.compose.runtime.Composable\nimport androidx.compose.ui.graphics.Color/' TimeGuard/app/src/main/java/com/timeguard/app/ui/theme/Theme.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
